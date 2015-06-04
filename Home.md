@@ -1,6 +1,8 @@
-hillhacksDBpedia.txt
+hillHacksDBpedia.txt
 
-For http://hillhacks.in/2015
+
+
+http://hillhacks.in/2015
 
 Thanks for the intereset. Please check these resources:
 
@@ -80,9 +82,15 @@ Lets take Wikipedia to the next level...lets DBpedia !
 
 ==================================================================================================================
 
+//working - Find me 100 example concepts in the DBPedia dataset
+
+select distinct ?Concept where {[] a ?Concept} LIMIT 100
+
+
+
 DBpedia Use Case 1 - Land-locked Countries - http://en.wikipedia.org/wiki/Switzerland
 
-//working - Find me all landlocked countries with a population greater than 15 million.
+//working - Find me all landlocked countries with a population greater than 15 million. DISPLAY-QUERY
 
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>        
 PREFIX type: <http://dbpedia.org/class/yago/>
@@ -95,7 +103,7 @@ WHERE {
     FILTER (?population > 15000000) .
 }
 
-// working - Find me all landlocked countries with a population greater than 15 million (revisited), with the highest population country first
+// working - Find me all landlocked countries with a population greater than 15 million (revisited), with the highest population country first DISPLAY-QUERY
 
 PREFIX type: <http://dbpedia.org/class/yago/>
 PREFIX prop: <http://dbpedia.org/property/>
@@ -122,7 +130,7 @@ DESCRIBE ?x WHERE {
  }
 
 
-//working - The resulting display should provide a table of 10 species for which the binomial authority was Fabricus. Note that because the resources are described by the Wikipedia page names, there is no consistency in the URIs - some are given as scientific names and some are given as common names.
+//working - The resulting display should provide a table of 10 species for which the binomial authority was Fabricus. Note that because the resources are described by the Wikipedia page names, there is no consistency in the URIs - some are given as scientific names and some are given as common names. CRITERIA-QUERY
 
 PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
 PREFIX dbpprop: <http://dbpedia.org/property/>
@@ -168,7 +176,7 @@ DESCRIBE ?x WHERE {
  }
 
 
-//working 50 Celestial bodies in the constellation Lyra
+//working 50 Celestial bodies in the constellation Lyra CRITERIA-QUERY
 
 PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
 PREFIX dbpprop: <http://dbpedia.org/property/>
@@ -181,20 +189,20 @@ SELECT ?star WHERE {
 limit 50
 
 
-//working Celestial bodies where the apparent magnitude is less than 6 and ordered by magnitude in default ascending order
+//working Celestial bodies where the apparent magnitude is less than 6 and ordered by magnitude in default ascending order CRITERIA-QUERY
 
 PREFIX dbpedia0: <http://dbpedia.org/ontology/>
 PREFIX dbpedia2: <http://dbpedia.org/property/>
 
 SELECT ?body ?magnitude WHERE {
-?body a dbpedia0:CelestialBody.
-?body dbpedia2:appmagV ?magnitude.
+?body a dbpedia-owl:CelestialBody.
+?body dbpprop:appmagV ?magnitude.
 FILTER (?magnitude < 6)
 }
 
 ORDER BY ?magnitude
 
-//working stars where the apparent magnitude is less than 6 and ordered by magnitude in default ascending order
+//working stars where the apparent magnitude is less than 6 and ordered by magnitude in default ascending order CRITERIA-QUERY
 
 PREFIX dbpedia0: <http://dbpedia.org/ontology/>
 PREFIX dbpedia2: <http://dbpedia.org/property/>
@@ -211,7 +219,7 @@ ORDER BY ?magnitude
 
 DBpedia Use Case 4 - Earthquakes in Himalayan regions - http://en.wikipedia.org/wiki/Geology_of_the_Himalaya
 
-//working 100 earthquake articles of India
+//working 100 earthquake articles of India CRITERIA-QUERY
 
 SELECT ?y WHERE {
  ?y dcterms:subject category:Earthquakes_in_India
@@ -219,7 +227,7 @@ SELECT ?y WHERE {
 
 limit 100
 
-//working 200 Indian earthquakes where the magnitude was greater than 6
+//working 200 Indian earthquakes where the magnitude was greater than 6 CRITERIA-QUERY
 
 SELECT ?name ?magnitude WHERE {
  ?name dcterms:subject category:Earthquakes_in_India. ?name dbpprop:magnitude ?magnitude.FILTER (?magnitude > 6)
@@ -228,7 +236,7 @@ SELECT ?name ?magnitude WHERE {
 limit 200
 
 
-//working 200 Indian earthquakes with casualties where the magnitude was greater than 6
+//working 200 Indian earthquakes with casualties where the magnitude was greater than 6 CRITERIA_QUERY AND DISPLAY QUERY
 
 SELECT ?name ?casualties ?magnitude WHERE {
  ?name dcterms:subject category:Earthquakes_in_India. ?name dbpprop:casualties ?casualties. ?name dbpprop:magnitude ?magnitude.FILTER (?magnitude > 6)
@@ -236,15 +244,15 @@ SELECT ?name ?casualties ?magnitude WHERE {
 
 limit 200
 
-//working 200 Indian earthquakes with casualties, type where the magnitude was greater than 6
+//working Indian earthquakes with casualties, type where the magnitude was greater than 6 CRITERIA_QUERY AND DISPLAY QUERY
 
 SELECT ?name ?casualties ?type ?magnitude WHERE {
  ?name dcterms:subject category:Earthquakes_in_India. ?name dbpprop:casualties ?casualties. ?name dbpprop:type ?type  .?name dbpprop:magnitude ?magnitude.FILTER (?magnitude > 6)
  }
 
-limit 200
 
-//working 200 Indian earthquakes with casualties, type, grs where the magnitude was greater than 6
+
+//working 200 Indian earthquakes with casualties, type, grs where the magnitude was greater than 6 CRITERIA_QUERY AND DISPLAY QUERY
 
 SELECT ?name ?casualties ?type ?magnitude ?grs WHERE {
  ?name dcterms:subject category:Earthquakes_in_India. ?name dbpprop:casualties ?casualties. ?name dbpprop:type ?type. ?name grs:point ?grs  .?name dbpprop:magnitude ?magnitude.FILTER (?magnitude > 6)
@@ -253,7 +261,7 @@ SELECT ?name ?casualties ?type ?magnitude ?grs WHERE {
 limit 200
 
 
-//working 200 Indian earthquakes with name, epicenter and magnitude greater than 0
+//working 200 Indian earthquakes with name, epicenter and magnitude greater than 0 CRITERIA_QUERY AND DISPLAY QUERY
 
 SELECT ?name ?epicenter WHERE {
  ?name dcterms:subject category:Earthquakes_in_India. ?name dbpprop:casualties ?casualties. ?name dbpprop:type ?type. ?name grs:point ?grs. ?name dbpprop:epicenter ?epicenter  .?name dbpprop:magnitude ?magnitude.FILTER (?magnitude > 0)
@@ -304,7 +312,8 @@ dbpedia.org/page/2015_Nepal_earthquake
 
 =====================================================================================================
 
-hillhacksbrowser.txt
+HillHacksBorwser.txt
+
 
 
 
@@ -324,7 +333,7 @@ DESCRIBE ?x WHERE {
  }
 
 
-//working list of all articles in Wikipedia that are in the genre Web Browser
+//working list of all articles in Wikipedia that are in the genre Web Browser CRITERIA-QUERY
 
 PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
 PREFIX dbpprop: <http://dbpedia.org/property/>
@@ -334,18 +343,9 @@ SELECT ?y WHERE {
  ?y dbpprop:genre dbres:Web_browser.
  }
 
-//working list of all articles in Wikipedia that are under the category Web Browser
-
-PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
-PREFIX dbpprop: <http://dbpedia.org/property/>
-PREFIX dbres: <http://dbpedia.org/resource/>
-
-SELECT ?y WHERE {
- ?y dcterms:subject category:Web_browsers.
- }
 
 
-//working list of all articles in Wikipedia that are in the genre Web Browser and their engines
+//working list of all articles in Wikipedia that are in the genre Web Browser and their engines DSIPLAY-QUERY
 
 PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
 PREFIX dbpprop: <http://dbpedia.org/property/>
@@ -371,7 +371,7 @@ SELECT ?browser_name ?browser_engine WHERE {
 	limit 10
 
 
-//working gives a new result called Netstep - http://en.wikipedia.org/wiki/Netstep - http://dbpedia.org/page/Netstep
+//working gives a new result called Netstep - http://en.wikipedia.org/wiki/Netstep - http://dbpedia.org/page/Netstep CRITERIA-QUERY
 
 PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
 PREFIX dbpprop: <http://dbpedia.org/property/>
@@ -384,7 +384,7 @@ SELECT ?y WHERE {
 limit 10
 
 
-//working The results show 50 browsers that run on OS X
+//working The results show 50 browsers that run on OS X CRITERIA-QUERY
 
 PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
 PREFIX dbpprop: <http://dbpedia.org/property/>
@@ -396,14 +396,14 @@ SELECT ?x WHERE {
 
 limit 50
 
-//not working The results show 50 browsers that run on OS X
+//not working The results show 50 browsers and their operating systems
 
 PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
 PREFIX dbpprop: <http://dbpedia.org/property/>
 PREFIX dbres: <http://dbpedia.org/resource/>
 
 SELECT ?browser_name ?os WHERE {
- ?browser_name dbpprop:genre dbres:Web_browser. ?browser_name dbpprop:operatingSystem dbres:OS_X ?os. 
+ ?browser_name dbpprop:genre dbres:Web_browser; dbpprop:operatingSystem ?os.
  }
 
 limit 50
@@ -471,7 +471,8 @@ SELECT ?browser_name WHERE {
 
 =======================================================================================================
 
-hillhacksOS.txt
+HillhacksOS.txt
+
 
 
 
@@ -487,7 +488,7 @@ DESCRIBE ?x WHERE {
  ?x a yago:Os105302422.
  }
 
-LIMIT 50
+
 
 //working describe a list of all articles in Wikipedia that are in the subject and categorized as ARM operating systems
 
@@ -499,7 +500,7 @@ DESCRIBE ?x WHERE {
 
 
 
-//working list of all articles in Wikipedia that are in the platform ARM Architecture with their OS family
+//working list of all articles in Wikipedia that are in the platform ARM Architecture with their OS family CRITERIA-QUERY AND DISPLAY QUERY
 
 PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
 PREFIX dbpprop: <http://dbpedia.org/property/>
@@ -511,7 +512,8 @@ SELECT ?os_name ?family_name WHERE {
 
 
 
-=========================================================================================================
+===============================================================================================================
+
 
 
 

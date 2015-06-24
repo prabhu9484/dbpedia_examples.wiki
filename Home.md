@@ -512,8 +512,112 @@ SELECT ?os_name ?family_name WHERE {
 
 
 
-===============================================================================================================
+=========================================================================================================
+9 Cyber-security categories here:
+=========================================================================================================
 
+
+PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
+PREFIX dbpprop: <http://dbpedia.org/property/>
+PREFIX dbres: <http://dbpedia.org/resource/>
+
+SELECT ?y WHERE {
+ ?y dcterms:subject category:Computer_security_exploits.
+ }
+
+
+PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
+PREFIX dbpprop: <http://dbpedia.org/property/>
+PREFIX dbres: <http://dbpedia.org/resource/>
+
+SELECT ?y WHERE {
+ ?y dcterms:subject category:Internet_security.
+ }
+
+
+PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
+PREFIX dbpprop: <http://dbpedia.org/property/>
+PREFIX dbres: <http://dbpedia.org/resource/>
+
+SELECT ?y WHERE {
+ ?y dcterms:subject category:Software_bugs.
+ }
+
+
+PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
+PREFIX dbpprop: <http://dbpedia.org/property/>
+PREFIX dbres: <http://dbpedia.org/resource/>
+
+SELECT ?y WHERE {
+ ?y dcterms:subject category:Side_channel_attacks.
+ }
+
+PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
+PREFIX dbpprop: <http://dbpedia.org/property/>
+PREFIX dbres: <http://dbpedia.org/resource/>
+
+SELECT ?y WHERE {
+ ?y dcterms:subject category:2014_in_computer_science.
+ }
+
+SELECT ?property ?hasValue ?isValueOf
+WHERE {
+  { <http://en.wikipedia.org/wiki/Duqu> ?property ?hasValue }
+  UNION
+  { ?isValueOf ?property <http://en.wikipedia.org/wiki/Duqu> }
+}
+
+PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
+PREFIX dbpprop: <http://dbpedia.org/property/>
+PREFIX dbres: <http://dbpedia.org/resource/>
+
+SELECT ?y WHERE {
+ ?y dcterms:subject category:Web_security_exploits.
+ }
+
+PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
+PREFIX dbpprop: <http://dbpedia.org/property/>
+PREFIX dbres: <http://dbpedia.org/resource/>
+
+SELECT ?y WHERE {
+ ?y dcterms:subject category:Trojan_horses.
+ }
+
+PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
+PREFIX dbpprop: <http://dbpedia.org/property/>
+PREFIX dbres: <http://dbpedia.org/resource/>
+
+SELECT ?y WHERE {
+ ?y dcterms:subject category:Spyware.
+ }
+
+PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
+PREFIX dbpprop: <http://dbpedia.org/property/>
+PREFIX dbres: <http://dbpedia.org/resource/>
+
+SELECT ?y WHERE {
+ ?y dcterms:subject category:Social_engineering_(computer_security).
+ }
+
+
+PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
+PREFIX dbpprop: <http://dbpedia.org/property/>
+PREFIX dbres: <http://dbpedia.org/resource/>
+
+SELECT ?y WHERE {
+ ?y dcterms:subject category:Computer_network_security.
+ }
+
+PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
+PREFIX dbpprop: <http://dbpedia.org/property/>
+PREFIX dbres: <http://dbpedia.org/resource/>
+
+SELECT ?y WHERE {
+ ?y dcterms:subject category:Computer_security_procedures.
+ }
+
+I have queried DBpeida on 9 cyber-security categories to get around 500 different Wikipedia articles on cyber-security.
+Interested people my contact me to know more.
 
 
 

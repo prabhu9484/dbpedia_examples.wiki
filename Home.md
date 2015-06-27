@@ -4,7 +4,7 @@ hillHacksDBpedia.txt
 
 http://hillhacks.in/2015
 
-Thanks for the intereset. Please check these resources:
+Thanks for the interest. Please check these resources:
 
 http://wiki.dbpedia.org/
 http://en.wikipedia.org/wiki/DBpedia
@@ -619,5 +619,34 @@ SELECT ?y WHERE {
 I have queried DBpeida on 9 cyber-security categories to get around 500 different Wikipedia articles on cyber-security.
 Interested people my contact me to know more.
 
+========================================================================================
+
+PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
+PREFIX dbpprop: <http://dbpedia.org/property/>
+PREFIX dbres: <http://dbpedia.org/resource/>
+
+SELECT ?y WHERE {
+ ?y dcterms:subject category:JavaScript_libraries.
+ }
 
 
+
+category:JavaScript_libraries
+
+
+PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
+PREFIX dbpprop: <http://dbpedia.org/property/>
+PREFIX dbres: <http://dbpedia.org/resource/>
+
+SELECT ?y WHERE {
+ ?y dbpedia-owl:genre dbres:List_of_content_management_frameworks.
+ }
+
+
+
+
+dbpedia-owl:genre	
+dbpedia:Blog
+dbpedia:Community
+dbpedia:Content_management_system
+dbpedia:List_of_content_management_frameworks

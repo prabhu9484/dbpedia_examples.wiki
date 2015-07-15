@@ -6,6 +6,8 @@ http://hillhacks.in/2015
 
 Thanks for the interest. Please check these resources:
 
+http://dbpedia.org/snorql/
+
 http://wiki.dbpedia.org/
 http://en.wikipedia.org/wiki/DBpedia
 https://www.youtube.com/watch?v=OM6XIICm_qo

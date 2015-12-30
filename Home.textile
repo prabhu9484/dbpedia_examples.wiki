@@ -19,6 +19,7 @@ http://wiki.dbpedia.org/Applications
 http://wiki.dbpedia.org/projects/sgvizler
 http://sgvizler.googlecode.com/svn/release/0.5/example/index.html
 https://www.drupal.org/project/wt_dbpedia
+http://uispin.org/ui.html
 
 //working - Find me 100 example concepts in the DBPedia dataset
 
